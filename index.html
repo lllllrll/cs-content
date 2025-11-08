@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan de Rodaje — Escuchando a la Naturaleza</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --green-50: #f0fdf4;
+            --green-100: #dcfce7;
+            --green-200: #bbf7d0;
+            --green-300: #86efac;
+            --green-400: #4ade80;
+            --green-500: #22c55e;
+            --green-600: #16a34a;
+            --green-700: #15803d;
+            --green-800: #166534;
+            --green-900: #14532d;
+            --orange-500: #f97316;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --white: #ffffff;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --radius: 1rem;
+            --radius-lg: 1.5rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, var(--green-50), var(--white));
+            color: var(--gray-800);
+            line-height: 1.7;
+            font-size: 1rem;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--green-100);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--green-600), var(--green-700));
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff15" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,176C1248,192,1344,192,1392,192L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"/></svg>') no-repeat bottom;
+            background-size: cover;
+            opacity: 0.3;
+        }
+
+        .title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.75rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.025em;
+            position: relative;
+            z-index: 1;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            font-weight: 500;
+            opacity: 0.95;
+            margin: 0.5rem 0;
+        }
+
+        .meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            backdrop-filter: blur(8px);
+            font-weight: 500;
+        }
+
+        main {
+            padding: 3rem 2rem;
+        }
+
+        .section {
+            margin-bottom: 3.5rem;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.875rem;
+            font-weight: 600;
+            color: var(--green-700);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            letter-spacing: -0.025em;
+        }
+
+        .section-title i {
+            color: var(--orange-500);
+            font-size: 1.5rem;
+        }
+
+        .subsection {
+            background: var(--gray-50);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--green-400);
+            transition: all 0.2s ease;
+        }
+
+        .subsection:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .subsection-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--green-700);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .subsection-title i {
+            color: var(--orange-500);
+        }
+
+        .subsection-title small {
+            font-weight: 400;
+            color: var(--gray-600);
+            font-size: 0.875rem;
+            margin-left: 0.5rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .media-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 1.25rem;
+            border: 1px solid var(--gray-200);
+        }
+
+        .media-card h4 {
+            font-weight: 600;
+            color: var(--green-700);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        ul, ol {
+            margin-left: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        ul li {
+            list-style: none;
+        }
+
+        ul li:before {
+            content: "🌿";
+            position: absolute;
+            left: -1.25rem;
+            font-size: 1rem;
+        }
+
+        .tip {
+            background: linear-gradient(135deg, #fffbeb, #fef3c7);
+            border: 1px solid #fcd34d;
+            border-left: 4px solid var(--orange-500);
+            padding: 1rem;
+            border-radius: var(--radius);
+            margin: 1rem 0;
+            font-size: 0.95rem;
+            position: relative;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .tip::before {
+            content: "💡";
+            font-size: 1.25rem;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, var(--green-50), var(--green-100));
+            border: 1px solid var(--green-300);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .quote {
+            font-style: italic;
+            color: var(--green-700);
+            font-weight: 500;
+            background: var(--green-100);
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            display: inline-block;
+            margin: 0.25rem 0;
+        }
+
+        .reel-idea {
+            background: linear-gradient(135deg, #fef2f2, #fee2e2);
+            border: 1px solid #fca5a5;
+            border-left: 4px solid #ef4444;
+            padding: 1rem;
+            border-radius: var(--radius);
+            margin: 1rem 0;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .reel-idea::before {
+            content: "🎬";
+            font-size: 1.25rem;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .tech-card {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s ease;
+        }
+
+        .tech-card:hover {
+            box-shadow: var(--shadow);
+            transform: translateY(-2px);
+        }
+
+        .tech-card h4 {
+            color: var(--green-700);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            background: var(--green-700);
+            color: white;
+            margin-top: 3rem;
+            border-radius: var(--radius);
+        }
+
+        .footer p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer p:first-child {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            .title { font-size: 2.25rem; }
+            .section-title { font-size: 1.625rem; }
+            .meta { gap: 1rem; flex-direction: column; align-items: center; }
+            .meta-item { padding: 0.4rem 0.8rem; font-size: 0.875rem; }
+            .grid-2 { grid-template-columns: 1fr; }
+            header { padding: 2.5rem 1.5rem; }
+            main { padding: 2rem 1.5rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <header>
+                <h1 class="title">PLAN DE RODAJE — WORKSHOP AL AIRE LIBRE</h1>
+                <p class="subtitle"><strong>Tema:</strong> Escuchando a la Naturaleza</p>
+                <div class="meta">
+                    <div class="meta-item"><i class="fas fa-map-marker-alt"></i> Parque / Jardín / Patio escolar</div>
+                    <div class="meta-item"><i class="fas fa-clock"></i> 2–3 horas</div>
+                    <div class="meta-item"><i class="fas fa-sparkles"></i> Niñxs + Plantas + PlantWave</div>
+                </div>
+            </header>
+
+            <main>
+                <div class="section">
+                    <h2 class="section-title"><i class="fas fa-bullseye"></i> OBJETIVOS GENERALES</h2>
+                    
+                    <div class="subsection">
+                        <h3 class="subsection-title"><i class="fas fa-camera"></i> Fotógrafx</h3>
+                        <ul>
+                            <li>Entre <strong>40 y 60 fotos emocionales</strong> para redes e informes</li>
+                            <li>Enfoque en <strong>emociones</strong>, <strong>conexión con plantas</strong> y detalles del dispositivo</li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title"><i class="fas fa-video"></i> Videógrafx</h3>
+                        <p>Material para <strong>3 formatos clave</strong>:</p>
+                        <ol>
+                            <li><i class="fas fa-clapperboard"></i> Reels / Shorts / TikTok</li>
+                            <li><i class="fas fa-film"></i> Video promo (1–2 min)</li>
+                            <li><i class="fas fa-graduation-cap"></i> Registro educativo completo</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title"><i class="fas fa-clock"></i> PLAN POR ETAPAS</h2>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">1. Llegada y preparación <small>(10–15 min)</small></h3>
+                        <div class="grid-2">
+                            <div class="media-card">
+                                <h4><i class="fas fa-video"></i> Video</h4>
+                                <ul>
+                                    <li>Planos generales del entorno natural</li>
+                                    <li>Preparación del equipo por la docente</li>
+                                    <li>Llegada de niñxs y entrega de cuadernos</li>
+                                </ul>
+                            </div>
+                            <div class="media-card">
+                                <h4><i class="fas fa-camera"></i> Fotos</h4>
+                                <ul>
+                                    <li>Detalles macro: dispositivo, hojas, manos</li>
+                                    <li>Retratos naturales con curiosidad</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="tip">
+                            Aprovechar luz suave y planos amplios antes del movimiento del grupo.
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">2. Introducción de la docente <small>(10 min)</small></h3>
+                        <div class="grid-2">
+                            <div class="media-card">
+                                <h4><i class="fas fa-video"></i> Video</h4>
+                                <ul>
+                                    <li><span class="quote">“Hoy vamos a escuchar a las plantas.”</span></li>
+                                    <li>Planos lentos de rostros atentos</li>
+                                    <li>Detalle de conexión del PlantWave</li>
+                                </ul>
+                            </div>
+                            <div class="media-card">
+                                <h4><i class="fas fa-camera"></i> Fotos</h4>
+                                <ul>
+                                    <li>Miradas curiosas y gestos de asombro</li>
+                                    <li>Emociones auténticas</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="tip">
+                            <strong>Clave:</strong> capturar el <strong>primer sonido</strong> del PlantWave.
+                        </div>
+                    </div>
+
+                    <div class="subsection highlight">
+                        <h3 class="subsection-title">3. Conexión y escucha <small>(40–50 min)</small></h3>
+                        <p><em>Momento principal del taller</em></p>
+                        <div class="grid-2">
+                            <div class="media-card">
+                                <h4><i class="fas fa-video"></i> Video</h4>
+                                <ul>
+                                    <li>Conexión individual/grupal a plantas</li>
+                                    <li>Planos cercanos del proceso</li>
+                                    <li>Reacciones espontáneas</li>
+                                    <li><strong>Frases clave:</strong><br>
+                                        <span class="quote">“Suena como un corazón”</span><br>
+                                        <span class="quote">“Parece que canta”</span><br>
+                                        <span class="quote">“Está viva”</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="media-card">
+                                <h4><i class="fas fa-camera"></i> Fotos</h4>
+                                <ul>
+                                    <li>Manos + sensores + hojas</li>
+                                    <li>Retratos de conexión niño-planta</li>
+                                    <li>Planos abiertos del grupo</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="tip">
+                            Filmar a <strong>altura de niñxs</strong> para inmersión total.
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">4. Cuadernos de campo <small>(15–20 min)</small></h3>
+                        <div class="grid-2">
+                            <div class="media-card">
+                                <h4><i class="fas fa-video"></i> Video</h4>
+                                <ul>
+                                    <li>Escritura de observaciones</li>
+                                    <li>Detalles de frases:<br>
+                                        <span class="quote">“Sonaba tranquilo”</span><br>
+                                        <span class="quote">“Era alegre”</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="media-card">
+                                <h4><i class="fas fa-camera"></i> Fotos</h4>
+                                <ul>
+                                    <li>Anotaciones, lápices, manos</li>
+                                    <li>Planos generales en el pasto</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="tip">
+                            <strong>Flat lay:</strong> cuaderno + hoja + PlantWave → ideal para redes.
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">5. Cierre grupal <small>(20 min)</small></h3>
+                        <div class="grid-2">
+                            <div class="media-card">
+                                <h4><i class="fas fa-video"></i> Video</h4>
+                                <ul>
+                                    <li>Círculo de diálogo</li>
+                                    <li>Emociones compartidas</li>
+                                    <li><strong>Frases:</strong><br>
+                                        <span class="quote">“El sonido más lindo fue…”</span><br>
+                                        <span class="quote">“Me sorprendió que…”</span>
+                                    </li>
+                                    <li>Plano aéreo (dron opcional)</li>
+                                </ul>
+                            </div>
+                            <div class="media-card">
+                                <h4><i class="fas fa-camera"></i> Fotos</h4>
+                                <ul>
+                                    <li>Foto grupal final</li>
+                                    <li>Docente + niñxs + PlantWave</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="reel-idea">
+                            <strong>Idea Reel:</strong> Momento final + texto: <em>“Hoy escuchamos el alma de las plantas 🌿✨”</em>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title"><i class="fas fa-headphones"></i> INDICACIONES TÉCNICAS</h2>
+                    <div class="tech-grid">
+                        <div class="tech-card">
+                            <h4><i class="fas fa-microphone"></i> Audio</h4>
+                            <ul>
+                                <li>Salida directa del PlantWave</li>
+                                <li>Sonidos ambientales</li>
+                                <li>Micrófono de solapa (docente)</li>
+                            </ul>
+                        </div>
+                        <div class="tech-card">
+                            <h4><i class="fas fa-video"></i> Video</h4>
+                            <ul>
+                                <li>4K (16:9 y 9:16)</li>
+                                <li>Gimbal + cámara manual</li>
+                                <li>B-roll: hojas, luz, texturas</li>
+                            </ul>
+                        </div>
+                        <div class="tech-card">
+                            <h4><i class="fas fa-camera"></i> Foto</h4>
+                            <ul>
+                                <li>Formato RAW</li>
+                                <li>Luz natural, sin flash</li>
+                                <li>Emociones auténticas</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title"><i class="fas fa-puzzle-piece"></i> POSTPRODUCCIÓN</h2>
+                    
+                    <div class="subsection">
+                        <h3 class="subsection-title"><i class="fab fa-instagram"></i> Instagram (5 posts)</h3>
+                        <ol>
+                            <li>PlantWave + primer sonido 🌿</li>
+                            <li>Reacciones de niñxs</li>
+                            <li>Cuadernos de campo</li>
+                            <li>Momento grupal</li>
+                            <li>Cita de un/a niñx</li>
+                        </ol>
+                    </div>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title"><i class="fab fa-tiktok"></i> Shorts / TikTok</h3>
+                        <ul>
+                            <li>5–10 clips de 10–20 seg</li>
+                            <li>Reacciones + frases + sonido real</li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title"><i class="fas fa-school"></i> Archivo educativo</h3>
+                        <ul>
+                            <li>Proceso completo, audio limpio</li>
+                            <li>Registro documental puro</li>
+                        </ul>
+                    </div>
+                </div>
+            </main>
+
+            <footer class="footer">
+                <p>Escuchando a la Naturaleza</p>
+                <p>Taller educativo con PlantWave — Conexión emocional entre niñxs, plantas y tecnología</p>
+            </footer>
+        </div>
+    </div>
+</body>
+</html>
